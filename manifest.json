@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Таймер прокрастинации",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Сначала небольшое полезное задание — затем доступ к сайтам для отдыха.",
   "permissions": [
     "storage",
@@ -16,7 +16,7 @@
     "*://*.instagram.com/*",
     "*://*.tiktok.com/*",
     "*://*.twitch.tv/*",
-    "*://*.vk.com/*"
+    "*://*.vk.ru/*"
   ],
   "background": {
     "service_worker": "service-worker.js"
