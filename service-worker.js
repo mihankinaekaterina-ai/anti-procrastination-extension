@@ -18,7 +18,8 @@ const DEFAULT_SETTINGS = {
     solve: true,
     code: true
   },
-  rewardMinutes: 15
+  rewardMinutes: 15,
+  difficulty: "easy"
 };
 
 const DEFAULT_STATS = {
