@@ -37,16 +37,23 @@
       <h2>Какие задания предлагать?</h2>
       <label class="option">
         <input type="checkbox" id="taskRead">
-        <span><b>Прочитать материал</b><small>Например, страницу документации</small></span>
+        <span><b>Прочитать документацию</b><small>JavaScript, Python и C; после чтения — вопрос по материалу</small></span>
       </label>
       <label class="option">
         <input type="checkbox" id="taskSolve">
-        <span><b>Решить небольшую задачу</b><small>Простой вопрос по программированию</small></span>
+        <span><b>Решить небольшую задачу</b><small>Небольшие задачи по JavaScript, Python и C</small></span>
       </label>
       <label class="option">
         <input type="checkbox" id="taskCode">
-        <span><b>Написать строку кода</b><small>Короткое задание для начинающих</small></span>
+        <span><b>Написать строку кода</b><small>Короткая строка кода на JavaScript, Python или C</small></span>
       </label>
+
+      <label class="duration-label" for="difficultyLevel">Уровень сложности заданий</label>
+      <select id="difficultyLevel">
+        <option value="easy">Простые</option>
+        <option value="medium">Средние</option>
+        <option value="hard">Сложные</option>
+      </select>
 
       <label class="duration-label" for="rewardMinutes">Сколько минут отдыха давать?</label>
       <select id="rewardMinutes">
