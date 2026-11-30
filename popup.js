@@ -7,6 +7,7 @@ const elements = {
   taskSolve: document.getElementById("taskSolve"),
   taskCode: document.getElementById("taskCode"),
   rewardMinutes: document.getElementById("rewardMinutes"),
+  difficultyLevel: document.getElementById("difficultyLevel"),
   saveSettings: document.getElementById("saveSettings"),
   saveMessage: document.getElementById("saveMessage")
 };
@@ -37,7 +38,8 @@ async function loadSettings() {
   const data = await chrome.storage.local.get(["settings", "stats", "accessUntil"]);
   const settings = data.settings || {
     taskTypes: { read: true, solve: true, code: true },
-    rewardMinutes: 15
+    rewardMinutes: 15,
+    difficulty: "easy"
   };
   const stats = data.stats || { completedTasks: 0, earnedMinutes: 0 };
 
@@ -45,6 +47,7 @@ async function loadSettings() {
   elements.taskSolve.checked = Boolean(settings.taskTypes?.solve);
   elements.taskCode.checked = Boolean(settings.taskTypes?.code);
   elements.rewardMinutes.value = String(settings.rewardMinutes || 15);
+  elements.difficultyLevel.value = ["easy", "medium", "hard"].includes(settings.difficulty) ? settings.difficulty : "easy";
   elements.tasksDone.textContent = String(stats.completedTasks || 0);
   elements.minutesEarned.textContent = String(stats.earnedMinutes || 0);
 
@@ -66,7 +69,8 @@ elements.saveSettings.addEventListener("click", async () => {
 
   const settings = {
     taskTypes,
-    rewardMinutes: Number(elements.rewardMinutes.value)
+    rewardMinutes: Number(elements.rewardMinutes.value),
+    difficulty: elements.difficultyLevel.value
   };
 
   await chrome.storage.local.set({ settings });
